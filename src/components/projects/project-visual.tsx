@@ -402,6 +402,58 @@ function WebPitchMock() {
   );
 }
 
+/* -------------------------------------------------- The Commonplace Book -- */
+function CommonplaceMock() {
+  const spines = [
+    { h: 78, c: "#c9d8c1" },
+    { h: 92, c: "#f2c6cf" },
+    { h: 70, c: "#cdd8ee" },
+    { h: 86, c: "#d9cbea" },
+    { h: 74, c: "#f6e3ae" },
+    { h: 82, c: "#e2d9cf" },
+  ];
+  return (
+    <>
+      <Layer z={15} className="bottom-[10%] left-[8%] flex h-[36%] w-[46%] flex-col">
+        <div className="flex min-h-0 flex-1 items-end gap-1 px-1">
+          {spines.map((b, i) => (
+            <div key={i} className="flex-1 rounded-t-sm border border-black/10 shadow-lg" style={{ height: `${b.h}%`, background: b.c }}>
+              <div className="mx-auto mt-2 h-px w-3/5 bg-black/20" />
+            </div>
+          ))}
+        </div>
+        <div className="h-2 rounded-sm bg-gradient-to-b from-[#c9a985] to-[#9f7b57] shadow-xl" />
+      </Layer>
+      <Layer z={45} className={cn(glass, "left-[8%] top-[8%] w-[48%] px-3 py-2.5")}>
+        <p className="font-serif text-sm italic text-white">The Commonplace Book</p>
+        <p className="mt-0.5 text-[8px] uppercase tracking-widest text-white/50">a living archive</p>
+        <p className="mt-1.5 font-mono text-[9px] text-[var(--p)]">
+          Poems<span className="ml-0.5 inline-block h-2.5 w-1 animate-pulse bg-[var(--p)] align-middle" />
+        </p>
+      </Layer>
+      <Layer
+        z={85}
+        className="right-[8%] top-[14%] w-[34%] rounded-md bg-[#fffdf8] p-2.5 shadow-2xl shadow-black/50"
+        style={{ transform: "translateZ(85px) rotate(3deg)" }}
+      >
+        <p className="text-[7px] uppercase tracking-widest text-[#6c55a3]">Long Stanzas</p>
+        <p className="mt-1 font-serif text-[11px] font-semibold text-[#2b2d4a]">Things I Told the Sky</p>
+        <div className="mt-1.5 space-y-1">
+          {[90, 70, 82].map((w, i) => (
+            <div key={i} className="h-0.5 rounded bg-[#2b2d4a]/25" style={{ width: `${w}%` }} />
+          ))}
+        </div>
+      </Layer>
+      <Layer z={110} className="bottom-[10%] right-[10%] flex items-center gap-1.5 rounded-full bg-[var(--p)] px-3 py-2 text-[10px] font-semibold text-[#221b26] shadow-2xl shadow-[var(--p)]/40">
+        <Check size={12} /> Published from the desk
+      </Layer>
+      <Layer z={70} className={cn(glass, "bottom-[32%] right-[10%] animate-float px-2 py-1 text-[9px] text-white")}>
+        🌸 7-day streak
+      </Layer>
+    </>
+  );
+}
+
 function DefaultMock() {
   return (
     <Layer z={60} className={cn(glass, "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-3 text-white")}>
@@ -419,4 +471,5 @@ const MOCKS: Record<string, () => React.ReactElement> = {
   "nextjs-video-app": VideoMock,
   "mern-todo": TodoMock,
   webpitch: WebPitchMock,
+  "the-commonplace-book": CommonplaceMock,
 };

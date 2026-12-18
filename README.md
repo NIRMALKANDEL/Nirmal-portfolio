@@ -73,7 +73,7 @@ The resume lives at `public/resume.pdf`. The "Download Resume" buttons in the He
 | `/` | Home — hero, skills, featured projects, experience/education preview, Beyond Code teaser, contact CTA |
 | `/about` | Full bio |
 | `/projects` | All projects |
-| `/projects/[slug]` | Case study (`netflix-gpt`, `devtinder`, `nibblr`, `brightway-solar`, `nextjs-video-app`, `mern-todo`) |
+| `/projects/[slug]` | Case study (`paylog`, `devtinder`, `the-commonplace-book`, `webpitch`, `nibblr`, `netflix-gpt`, `brightway-solar`, `nextjs-video-app`, `mern-todo`) |
 | `/experience` | Full work history |
 | `/education` | Full education history |
 | `/non-tech` | Beyond Code — events, operations & community experience |
